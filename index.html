@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নূরানী তা'লীমুল কুরআন ইবতেদায়ী মাদরাসা - বার্ষিক ২৬ পরীক্ষার ফলাফল</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+                        serif: ['"Noto Serif Bengali"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: #f3f6fb;
+        }
+        .font-serif-bn {
+            font-family: 'Noto Serif Bengali', serif;
+        }
+
+        /* Print & Save as PDF styling strictly for Individual Marksheet ONLY */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print,
+            header,
+            footer,
+            #allResultsPanel,
+            #gradingScaleSection,
+            #searchFormSection,
+            #alertBox {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            #singleSearchArea {
+                width: 100% !important;
+                grid-column: span 12 / span 12 !important;
+            }
+            #marksheetCard {
+                display: block !important;
+                box-shadow: none !important;
+                border: 2.5px solid #1d2088 !important;
+                margin: 0 !important;
+                border-radius: 12px !important;
+                page-break-inside: avoid !important;
+            }
+            #marksheetContent {
+                padding: 18px !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Header with Custom Madrasa Badge SVG -->
+    <header class="bg-gradient-to-r from-[#131047] via-[#1d2088] to-[#2a2594] text-white shadow-lg border-b-4 border-[#e6007e] no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+                    <!-- Custom Circular Emblem Matching Uploaded Madrasah Logo -->
+                    <div id="headerLogoContainer" class="w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 bg-white rounded-full p-1 shadow-md"></div>
+
+                    <div>
+                        <span class="inline-block bg-[#e6007e] text-white text-xs sm:text-sm font-semibold px-3 py-1 rounded-full mb-1.5">
+                            বার্ষিক ২৬ পরীক্ষার মেধা তালিকা নির্ণয়
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif-bn text-white">
+                            নূরানী তা'লীমুল কুরআন ইবতেদায়ী মাদরাসা
+                        </h1>
+                        <p class="text-blue-100 text-sm sm:text-base mt-1">
+                            মধ্যম করিমপুর, দত্তের হাট, সদর নোয়াখালী।
+                        </p>
+                        <div class="mt-2 inline-flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm bg-white/10 px-3 py-1.5 rounded-xl border border-white/20">
+                            <span>ক্লাস টিচার: <strong class="text-amber-300">জনাব আমিনুদ্দীন জামীল</strong></span>
+                            <span class="text-white/40">|</span>
+                            <span>শ্রেণী: <strong>১ম</strong></span>
+                            <span class="text-white/40">|</span>
+                            <span>শাখা: <strong>(খ)</strong></span>
+                            <span class="text-white/40">|</span>
+                            <span>মোবাইল: <strong>01629-216617</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Toggle Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button type="button" onclick="focusSearchForm()" class="px-4 py-2.5 rounded-xl bg-white text-[#1d2088] hover:bg-blue-50 font-bold text-sm shadow transition">
+                        ফলাফল খুঁজুন
+                    </button>
+                    <button type="button" onclick="scrollToAllResults()" class="px-4 py-2.5 rounded-xl bg-[#e6007e] hover:bg-pink-600 text-white font-bold text-sm shadow transition">
+                        সবার ফলাফল দেখুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout: Left Marksheet/Search + Right "সবার ফলাফল দেখুন" Panel -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Search Form & Individual Marksheet Card (7 cols on lg) -->
+            <div id="singleSearchArea" class="lg:col-span-7 space-y-6">
+
+                <!-- Search Form -->
+                <section id="searchFormSection" class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden no-print">
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-[#1d2088]">শিক্ষার্থীর ফলাফল অনুসন্ধান</h2>
+                        <button type="button" onclick="resetForm()" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-200/80 hover:bg-slate-300 px-3 py-1.5 rounded-xl transition">
+                            রিসেট
+                        </button>
+                    </div>
+
+                    <form id="resultSearchForm" class="p-5 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    শিক্ষার্থীর নাম
+                                </label>
+                                <input type="text" id="studentName" list="nameList" placeholder="নাম লিখুন (ঐচ্ছিক)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1d2088] focus:ring-2 focus:ring-[#1d2088]/20 outline-none transition">
+                                <datalist id="nameList"></datalist>
+                            </div>
+
+                            <div>
+                                <label for="studentRoll" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    রোল নং <span class="text-rose-600">*</span>
+                                </label>
+                                <input type="text" id="studentRoll" required placeholder="যেমন: ১ বা 1 (১–৫৪)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1d2088] focus:ring-2 focus:ring-[#1d2088]/20 outline-none transition">
+                            </div>
+
+                            <div>
+                                <label for="studentClass" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    শ্রেণী
+                                </label>
+                                <select id="studentClass" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1d2088] focus:ring-2 focus:ring-[#1d2088]/20 outline-none bg-white transition">
+                                    <option value="১ম" selected>১ম</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="studentSection" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    শাখা
+                                </label>
+                                <select id="studentSection" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1d2088] focus:ring-2 focus:ring-[#1d2088]/20 outline-none bg-white transition">
+                                    <option value="(খ)" selected>(খ)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <span class="text-xs text-slate-500">
+                                বাংলা (১–৫৪) এবং ইংরেজি (1–54) উভয় রোল নম্বর কাজ করবে।
+                            </span>
+                            <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#1d2088] to-[#2e299e] hover:from-[#151252] hover:to-[#1d2088] text-white font-bold text-sm shadow-md transition">
+                                ফলাফল খুঁজুন
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Alert / Absent Notice Box -->
+                <div id="alertBox" class="hidden rounded-2xl p-4 sm:p-5 border shadow-sm no-print"></div>
+
+                <!-- Individual Marksheet Card -->
+                <section id="marksheetCard" class="hidden bg-white rounded-2xl shadow-md border-2 border-[#1d2088]/25 overflow-hidden">
+                    <!-- Individual-Only Print & PDF Action Bar -->
+                    <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+                        <span class="text-sm font-bold text-[#1d2088]">একক শিক্ষার্থীর নম্বরপত্র (মার্কশিট)</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="printSingleMarksheet()" class="px-4 py-2 rounded-xl bg-[#1d2088] hover:bg-[#151252] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                                একক মার্কশিট প্রিন্ট করুন
+                            </button>
+                            <button type="button" onclick="printSingleMarksheet()" class="px-4 py-2 rounded-xl bg-[#e6007e] hover:bg-pink-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                                PDF ডাউনলোড করুন
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="marksheetContent" class="p-5 sm:p-6 relative"></div>
+                </section>
+            </div>
+
+            <!-- Right Column: "সবার ফলাফল দেখুন" Panel (No Bulk Print Button) -->
+            <aside id="allResultsPanel" class="lg:col-span-5 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden no-print">
+                <div class="bg-gradient-to-r from-[#1d2088] to-[#2c2796] text-white px-5 py-4">
+                    <h2 class="text-lg font-bold">সবার ফলাফল দেখুন</h2>
+                    <p class="text-xs text-blue-100 mt-0.5">মোট পরীক্ষার্থী: ৪৬ জন — যেকোনো নামে ক্লিক করলে তার একক মার্কশিট ও প্রিন্ট অপশন খুলবে</p>
+                </div>
+
+                <!-- Tabs: Merit List vs All Subject Marks -->
+                <div class="px-4 pt-3 pb-2 bg-slate-50 border-b border-slate-200 flex items-center gap-2">
+                    <button type="button" id="tabMerit" onclick="switchAllTab('merit')" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#1d2088] text-white shadow-sm transition">
+                        মেধা তালিকা (১ম–৪৬তম)
+                    </button>
+                    <button type="button" id="tabSubjects" onclick="switchAllTab('subjects')" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
+                        সবার বিষয়ভিত্তিক নম্বর (রোল ১–৫৪)
+                    </button>
+                </div>
+
+                <!-- Quick Filter inside All Results -->
+                <div class="p-3.5 bg-white border-b border-slate-100">
+                    <input type="text" id="allFilterInput" oninput="renderAllResultsTab()" placeholder="নাম বা রোল দিয়ে তালিকা ফিল্টার করুন..."
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#1d2088] focus:ring-2 focus:ring-[#1d2088]/20 outline-none text-sm transition">
+                </div>
+
+                <!-- Dynamic Table Container -->
+                <div id="allResultsBody" class="p-3 sm:p-4 max-h-[640px] overflow-y-auto"></div>
+            </aside>
+        </div>
+
+        <!-- Grading Scale Table Footer Card -->
+        <section id="gradingScaleSection" class="mt-8 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden no-print">
+            <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-[#1d2088]">নম্বরের শ্রেণি ব্যবধান ও গ্রেডিং স্কেল</h2>
+                <span class="text-xs text-slate-500">পূর্ণমান: প্রতি বিষয় ১০০ × ৮ বিষয় = ৮০০</span>
+            </div>
+            <div class="p-4 sm:p-5 overflow-x-auto">
+                <table class="w-full text-center border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-[#1e1b6e] text-white">
+                            <th class="py-2.5 px-3 border border-[#1e1b6e] rounded-tl-lg">নম্বরের শ্রেণি ব্যবধান</th>
+                            <th class="py-2.5 px-3 border border-[#1e1b6e]">৮০–১০০</th>
+                            <th class="py-2.5 px-3 border border-[#1e1b6e]">৭০–৭৯</th>
+                            <th class="py-2.5 px-3 border border-[#1e1b6e]">৬০–৬৯</th>
+                            <th class="py-2.5 px-3 border border-[#1e1b6e]">৫০–৫৯</th>
+                            <th class="py-2.5 px-3 border border-[#1e1b6e]">৪০–৪৯</th>
+                            <th class="py-2.5 px-3 border border-[#1e1b6e]">৩৩–৩৯</th>
+                            <th class="py-2.5 px-3 border border-[#1e1b6e] rounded-tr-lg">০০–৩২</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-slate-50 font-semibold">
+                            <td class="py-2 px-3 border border-slate-200 text-slate-700">গ্রেড পয়েন্ট</td>
+                            <td class="py-2 px-3 border border-slate-200">5.00</td>
+                            <td class="py-2 px-3 border border-slate-200">4.00</td>
+                            <td class="py-2 px-3 border border-slate-200">3.50</td>
+                            <td class="py-2 px-3 border border-slate-200">3.00</td>
+                            <td class="py-2 px-3 border border-slate-200">2.50</td>
+                            <td class="py-2 px-3 border border-slate-200">1.00</td>
+                            <td class="py-2 px-3 border border-slate-200">0.00</td>
+                        </tr>
+                        <tr class="font-bold">
+                            <td class="py-2 px-3 border border-slate-200 text-slate-700">লেটার গ্রেড</td>
+                            <td class="py-2 px-3 border border-slate-200 text-emerald-700">A+</td>
+                            <td class="py-2 px-3 border border-slate-200 text-blue-700">A</td>
+                            <td class="py-2 px-3 border border-slate-200 text-cyan-700">A-</td>
+                            <td class="py-2 px-3 border border-slate-200 text-indigo-700">B</td>
+                            <td class="py-2 px-3 border border-slate-200 text-amber-700">C</td>
+                            <td class="py-2 px-3 border border-slate-200 text-orange-700">D</td>
+                            <td class="py-2 px-3 border border-slate-200 text-rose-700">F</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-xs text-slate-500 mt-3">
+                    বি.দ্র. যারা পরীক্ষা দেয় নি তাদের নাম উল্লেখ করা হয় নি (অনুপস্থিত রোল: ১৫, ১৯, ২৭, ৩২, ৩৫, ৪৩, ৪৬, ৫২)।
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#131047] text-blue-100 py-5 mt-8 border-t-4 border-[#e11d74] no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-center sm:text-left">
+            <div>
+                <strong class="text-white">নূরানী তা'লীমুল কুরআন ইবতেদায়ী মাদরাসা</strong> — মধ্যম করিমপুর, দত্তের হাট, সদর নোয়াখালী।
+            </div>
+            <div>
+                ক্লাস টিচার: <strong class="text-amber-300">জনাব আমিনুদ্দীন জামীল</strong> | বার্ষিক ২৬ পরীক্ষা
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function getMadrasaLogoSVG(uniqueSuffix = "main") {
+            return `
+                <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="নূরানী তা'লীমুল কুরআন মাদ্রাসা লোগো">
+                    <circle cx="120" cy="120" r="117" fill="#ffffff" stroke="#e6007e" stroke-width="3.5"/>
+                    <circle cx="120" cy="120" r="111" fill="#1d2088"/>
+                    <circle cx="120" cy="120" r="71" fill="#ffffff" stroke="#e6007e" stroke-width="4"/>
+
+                    <defs>
+                        <path id="topArc_${uniqueSuffix}" d="M 27,120 A 93,93 0 1,1 213,120" />
+                        <path id="bottomArc_${uniqueSuffix}" d="M 29,126 A 93,93 0 0,0 211,126" />
+                    </defs>
+
+                    <text fill="#ffffff" font-size="16.5" font-weight="700" font-family="'Noto Serif Bengali', serif">
+                        <textPath href="#topArc_${uniqueSuffix}" startOffset="50%" text-anchor="middle">
+                            নূরানী তা'লীমুল কুরআন মাদ্রাসা
+                        </textPath>
+                    </text>
+
+                    <text fill="#ffffff" font-size="16" font-weight="600" font-family="'Hind Siliguri', sans-serif">
+                        <textPath href="#bottomArc_${uniqueSuffix}" startOffset="50%" text-anchor="middle">
+                            দত্তেরহাট, সদর, নোয়াখালী।
+                        </textPath>
+                    </text>
+
+                    <polygon points="25,122 28,129 35,129 29,134 31,141 25,136 19,141 21,134 15,129 22,129" fill="#ffffff"/>
+                    <polygon points="215,122 218,129 225,129 219,134 221,141 215,136 209,141 211,134 205,129 212,129" fill="#ffffff"/>
+
+                    <!-- Rays & Flame -->
+                    <g stroke="#e6007e" stroke-width="1.5" stroke-linecap="round">
+                        <line x1="120" y1="60" x2="120" y2="74"/>
+                        <line x1="106" y1="63" x2="111" y2="76"/>
+                        <line x1="134" y1="63" x2="129" y2="76"/>
+                        <line x1="93" y1="70" x2="102" y2="81"/>
+                        <line x1="147" y1="70" x2="138" y2="81"/>
+                        <line x1="83" y1="81" x2="95" y2="89"/>
+                        <line x1="157" y1="81" x2="145" y2="89"/>
+                    </g>
+                    <path d="M 120,75 C 127,83 129,91 120,96 C 111,91 113,83 120,75 Z" fill="#e6007e"/>
+
+                    <!-- Open Quran / Book -->
+                    <path d="M 76,96 L 118,101 L 118,134 L 76,129 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                    <path d="M 164,96 L 122,101 L 122,134 L 164,129 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                    <path d="M 73,99 L 73,132 L 120,137 L 167,132 L 167,99" fill="none" stroke="#e6007e" stroke-width="2.5"/>
+
+                    <g stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3,2">
+                        <line x1="82" y1="105" x2="112" y2="108"/>
+                        <line x1="82" y1="112" x2="112" y2="115"/>
+                        <line x1="82" y1="119" x2="112" y2="122"/>
+                        <line x1="128" y1="108" x2="158" y2="105"/>
+                        <line x1="128" y1="115" x2="158" y2="112"/>
+                        <line x1="128" y1="122" x2="158" y2="119"/>
+                    </g>
+
+                    <text x="120" y="158" fill="#dc2626" font-size="13.5" font-weight="700" font-family="'Hind Siliguri', sans-serif" text-anchor="middle">
+                        স্থাপিতঃ ১৯৯৮ইং
+                    </text>
+                </svg>
+            `;
+        }
+
+        const SUBJECTS = [
+            "তাজবীদ",
+            "আরবী লিখা",
+            "মাস'আলা",
+            "কালিমাহ",
+            "হাদীস",
+            "বাংলা",
+            "গণিত",
+            "ইংরেজী"
+        ];
+
+        const ABSENT_ROLLS = [15, 19, 27, 32, 35, 43, 46, 52];
+
+        const STUDENTS = [
+            { roll: 1, name: "ইয়াসিন নাঈম", marks: [100, 97, 100, 100, 99, 99, 100, 98], merit: "৫ম", total: 793, avgPct: 99, gpa: "5.00", grade: "A+" },
+            { roll: 2, name: "মুনকাসির মাহমুদ", marks: [100, 100, 100, 100, 100, 99, 100, 100], merit: "১ম", total: 799, avgPct: 99, gpa: "5.00", grade: "A+" },
+            { roll: 3, name: "মোহনা ইসলাম মারিয়া", marks: [90, 100, 95, 100, 99, 99, 100, 100], merit: "১০শ", total: 783, avgPct: 97, gpa: "5.00", grade: "A+" },
+            { roll: 4, name: "উসমান", marks: [100, 100, 98, 100, 99, 99, 100, 100], merit: "৪র্থ", total: 796, avgPct: 99, gpa: "5.00", grade: "A+" },
+            { roll: 5, name: "ফাতেমা তাবাসুম তুবা", marks: [86, 14, 95, 75, 99, 83, 33, 40], merit: "৩৫ তম", total: 525, avgPct: 65, gpa: "3.50", grade: "A-" },
+            { roll: 6, name: "ওমর ফারুক", marks: [100, 100, 99, 100, 99, 99, 100, 100], merit: "৩য়", total: 797, avgPct: 99, gpa: "5.00", grade: "A+" },
+            { roll: 7, name: "আলিফা ইসলাম", marks: [97, 100, 99, 100, 99, 99, 98, 100], merit: "৬ষ্ঠ", total: 792, avgPct: 99, gpa: "5.00", grade: "A+" },
+            { roll: 8, name: "মিনহাজুল ইসলাম তানভীর", marks: [100, 100, 100, 100, 100, 100, 98, 100], merit: "২য়", total: 798, avgPct: 99, gpa: "5.00", grade: "A+" },
+            { roll: 9, name: "নাজিফা জাহান", marks: [86, 67, 71, 100, 73, 100, 80, 100], merit: "২০ তম", total: 677, avgPct: 84, gpa: "5.00", grade: "A+" },
+            { roll: 10, name: "আ: আল তাহসিন", marks: [95, 99, 98, 100, 99, 100, 100, 96], merit: "৮ম", total: 787, avgPct: 98, gpa: "5.00", grade: "A+" },
+            { roll: 11, name: "আফরা বিনতে মামুন", marks: [79, 39, 60, 85, 90, 67, 88, 90], merit: "২৯ তম", total: 598, avgPct: 74, gpa: "4.00", grade: "A" },
+            { roll: 12, name: "নিহান সারওয়ার", marks: [88, 88, 92, 90, 96, 91, 93, 90], merit: "১৭ তম", total: 728, avgPct: 91, gpa: "5.00", grade: "A+" },
+            { roll: 13, name: "হাফসা ইউসুফ", marks: [89, 73, 70, 100, 94, 86, 81, 95], merit: "১৯ তম", total: 688, avgPct: 86, gpa: "5.00", grade: "A+" },
+            { roll: 14, name: "সুরাইম হোঃ আদনান", marks: [86, 93, 58, 90, 81, 97, 95, 98], merit: "১৮ তম", total: 698, avgPct: 87, gpa: "5.00", grade: "A+" },
+            { roll: 16, name: "রেদওয়ানুল ওয়াজিদ", marks: [73, 53, 60, 90, 88, 80, 58, 92], merit: "৩০ তম", total: 594, avgPct: 74, gpa: "4.00", grade: "A" },
+            { roll: 17, name: "মাহবুবা মাহরীন", marks: [88, 69, 98, 100, 98, 100, 100, 100], merit: "১৬ তম", total: 753, avgPct: 94, gpa: "5.00", grade: "A+" },
+            { roll: 18, name: "আমিনুল ইসলাম সলমান", marks: [100, 92, 90, 100, 99, 87, 95, 100], merit: "১৫ তম", total: 763, avgPct: 95, gpa: "5.00", grade: "A+" },
+            { roll: 20, name: "আনিসুর রহমান", marks: [100, 94, 96, 100, 99, 93, 95, 99], merit: "১১ তম", total: 776, avgPct: 97, gpa: "5.00", grade: "A+" },
+            { roll: 21, name: "উম্মে আইমান", marks: [49, 88, 68, 95, 80, 95, 93, 100], merit: "২২ তম", total: 668, avgPct: 83, gpa: "5.00", grade: "A+" },
+            { roll: 22, name: "তানভীর হোঃ নাঈম", marks: [90, 72, 70, 95, 84, 58, 100, 87], merit: "২৪ তম", total: 656, avgPct: 82, gpa: "5.00", grade: "A+" },
+            { roll: 23, name: "মিফতাহুল জান্নাত", marks: [98, 94, 98, 100, 99, 98, 100, 100], merit: "৯ম", total: 787, avgPct: 98, gpa: "5.00", grade: "A+" },
+            { roll: 24, name: "নাঈম ইসলাম", marks: [99, 100, 96, 100, 99, 99, 100, 96], merit: "৭ম", total: 789, avgPct: 98, gpa: "5.00", grade: "A+" },
+            { roll: 25, name: "সামিয় আক্তার", marks: [89, 95, 97, 100, 94, 100, 95, 100], merit: "১৩ তম", total: 770, avgPct: 96, gpa: "5.00", grade: "A+" },
+            { roll: 26, name: "আফিফ", marks: [89, 100, 98, 95, 98, 91, 100, 96], merit: "১৪ তম", total: 767, avgPct: 95, gpa: "5.00", grade: "A+" },
+            { roll: 28, name: "ফুয়াদুর রহমান", marks: [87, 49, 67, 70, 93, 93, 98, 76], merit: "২৬ তম", total: 633, avgPct: 79, gpa: "4.00", grade: "A" },
+            { roll: 29, name: "বিবি মরয়ম আনিসা", marks: [78, 33, 77, 88, 84, 96, 60, 97], merit: "২৮ তম", total: 613, avgPct: 76, gpa: "4.00", grade: "A" },
+            { roll: 30, name: "আল সাইফ", marks: [65, 75, 83, 60, 85, 96, 95, 99], merit: "২৩ তম", total: 658, avgPct: 82, gpa: "5.00", grade: "A+" },
+            { roll: 31, name: "জান্নাতুন নুর আরীবা", marks: [77, 33, 87, 95, 97, 57, 60, 76], merit: "৩৩ তম", total: 582, avgPct: 72, gpa: "4.00", grade: "A" },
+            { roll: 33, name: "তানছিল খাদিজা", marks: [57, 33, 66, 78, 60, 67, 80, 49], merit: "৩৯ তম", total: 490, avgPct: 61, gpa: "3.50", grade: "A-" },
+            { roll: 34, name: "আব্দুল হাকিম", marks: [38, 5, 55, 40, 40, 20, 35, 33], merit: "৪৫ তম", total: 266, avgPct: 33, gpa: "1.00", grade: "D" },
+            { roll: 36, name: "আবরার বিন ইবরাহীম", marks: [58, 50, 53, 70, 74, 69, 75, 62], merit: "৩৬ তম", total: 509, avgPct: 63, gpa: "3.50", grade: "A-" },
+            { roll: 37, name: "জান্নাতুল মাওয়া আফরা", marks: [65, 52, 96, 65, 90, 76, 95, 84], merit: "২৭ তম", total: 623, avgPct: 77, gpa: "4.00", grade: "A" },
+            { roll: 38, name: "আলিফ রোহান", marks: [56, 82, 63, 100, 75, 89, 90, 91], merit: "২৫ তম", total: 646, avgPct: 80, gpa: "5.00", grade: "A+" },
+            { roll: 39, name: "মারিয়া আক্তার", marks: [54, 49, 42, 65, 40, 74, 63, 86], merit: "৪১ তম", total: 473, avgPct: 59, gpa: "3.00", grade: "B" },
+            { roll: 40, name: "রাহাত", marks: [44, 33, 48, 50, 75, 90, 81, 86], merit: "৩৭ তম", total: 507, avgPct: 63, gpa: "3.50", grade: "A-" },
+            { roll: 41, name: "বিবি ফাতেমা", marks: [54, 53, 48, 60, 65, 96, 100, 96], merit: "৩৪ তম", total: 572, avgPct: 71, gpa: "4.00", grade: "A" },
+            { roll: 42, name: "জিয়াউল হক আরাবী", marks: [78, 63, 74, 55, 85, 53, 95, 84], merit: "৩১ তম", total: 587, avgPct: 73, gpa: "4.00", grade: "A" },
+            { roll: 44, name: "ইমদাদুর রহমান", marks: [58, 71, 54, 65, 64, 42, 86, 67], merit: "৩৮ তম", total: 507, avgPct: 63, gpa: "3.50", grade: "A-" },
+            { roll: 45, name: "সিদরাতুল মুনতাহা", marks: [75, 57, 95, 95, 89, 88, 73, 97], merit: "২১ তম", total: 669, avgPct: 83, gpa: "5.00", grade: "A+" },
+            { roll: 47, name: "মুয়াজ বিন রাকিব", marks: [54, 10, 35, 55, 59, 22, 60, 54], merit: "৪৪ তম", total: 349, avgPct: 43, gpa: "2.50", grade: "C" },
+            { roll: 48, name: "রোহন ইসলাম", marks: [34, 2, 35, 55, 45, 5, 10, 15], merit: "৪৬ তম", total: 201, avgPct: 25, gpa: "0.00", grade: "F" },
+            { roll: 49, name: "উবাইদুল্লাহ", marks: [57, 43, 38, 85, 69, 46, 54, 68], merit: "৪২ তম", total: 460, avgPct: 57, gpa: "3.00", grade: "B" },
+            { roll: 50, name: "আরহান", marks: [40, 35, 42, 65, 45, 23, 34, 68], merit: "৪৩ তম", total: 352, avgPct: 44, gpa: "2.50", grade: "C" },
+            { roll: 51, name: "নুহাদ ইসলাম আজান", marks: [100, 100, 98, 100, 98, 85, 95, 100], merit: "১২ তম", total: 776, avgPct: 97, gpa: "5.00", grade: "A+" },
+            { roll: 53, name: "নুর ইসলাম ফুয়াদ", marks: [86, 10, 60, 99, 98, 33, 66, 36], merit: "৪০ তম", total: 488, avgPct: 61, gpa: "3.50", grade: "A-" },
+            { roll: 54, name: "ইসরাত জাহান অরিন", marks: [65, 37, 55, 85, 65, 90, 90, 100], merit: "৩২ তম", total: 587, avgPct: 73, gpa: "4.00", grade: "A" }
+        ];
+
+        let currentAllTab = "merit";
+
+        function toEnglishDigits(str) {
+            const map = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
+            return String(str || '').replace(/[০-৯]/g, d => map[d]);
+        }
+
+        function toBanglaDigits(num) {
+            const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+            return String(num).replace(/[0-9]/g, d => map[d]);
+        }
+
+        function getSubjectGradeInfo(mark) {
+            if (mark >= 80) return { gp: "5.00", lg: "A+" };
+            if (mark >= 70) return { gp: "4.00", lg: "A" };
+            if (mark >= 60) return { gp: "3.50", lg: "A-" };
+            if (mark >= 50) return { gp: "3.00", lg: "B" };
+            if (mark >= 40) return { gp: "2.50", lg: "C" };
+            if (mark >= 33) return { gp: "1.00", lg: "D" };
+            return { gp: "0.00", lg: "F" };
+        }
+
+        function parseMeritOrder(meritStr) {
+            const cleaned = toEnglishDigits(meritStr).replace(/[^0-9]/g, '');
+            return parseInt(cleaned, 10) || 999;
+        }
+
+        function showAlert(type, title, message) {
+            const box = document.getElementById("alertBox");
+            const styles = type === "absent"
+                ? "bg-amber-50 border-amber-300 text-amber-900"
+                : "bg-rose-50 border-rose-300 text-rose-900";
+            box.className = `rounded-2xl p-4 sm:p-5 border shadow-sm no-print ${styles}`;
+            box.innerHTML = `<h3 class="font-bold text-base mb-1">${title}</h3><p class="text-sm">${message}</p>`;
+            box.classList.remove("hidden");
+        }
+
+        function hideAlert() {
+            document.getElementById("alertBox").classList.add("hidden");
+        }
+
+        function renderMarksheet(student, cls, sec) {
+            hideAlert();
+            const card = document.getElementById("marksheetCard");
+            const content = document.getElementById("marksheetContent");
+
+            const rowsHtml = SUBJECTS.map((subj, idx) => {
+                const score = student.marks[idx];
+                const info = getSubjectGradeInfo(score);
+                return `
+                    <tr class="${idx % 2 === 0 ? 'bg-white/90' : 'bg-slate-50/90'}">
+                        <td class="py-2 px-3 border border-slate-300 text-center font-medium">${toBanglaDigits(idx + 1)}</td>
+                        <td class="py-2 px-3 border border-slate-300 font-semibold text-slate-800">${subj}</td>
+                        <td class="py-2 px-3 border border-slate-300 text-center">১০০</td>
+                        <td class="py-2 px-3 border border-slate-300 text-center font-bold text-[#1d2088]">${toBanglaDigits(score)}</td>
+                        <td class="py-2 px-3 border border-slate-300 text-center font-semibold">${info.lg} (${info.gp})</td>
+                    </tr>
+                `;
+            }).join("");
+
+            content.innerHTML = `
+                <!-- Subtle Center Logo Watermark -->
+                <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.07] z-0">
+                    <div class="w-64 h-64 sm:w-72 sm:h-72">
+                        ${getMadrasaLogoSVG("watermark")}
+                    </div>
+                </div>
+
+                <div class="relative z-10">
+                    <!-- Marksheet Header with Madrasah Logo Inside -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-b-2 border-[#1d2088] pb-4 mb-4">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0">
+                            ${getMadrasaLogoSVG("marksheet_header")}
+                        </div>
+                        <div class="text-center flex-grow">
+                            <span class="inline-block bg-[#e6007e]/10 text-[#e6007e] border border-[#e6007e]/30 text-xs font-bold px-3 py-0.5 rounded-full">
+                                বার্ষিক ২৬ পরীক্ষার নম্বরপত্র (মার্কশিট)
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-bold font-serif-bn text-[#1d2088] mt-1">
+                                নূরানী তা'লীমুল কুরআন ইবতেদায়ী মাদরাসা
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium">
+                                মধ্যম করিমপুর, দত্তের হাট, সদর নোয়াখালী। (স্থাপিতঃ ১৯৯৮ইং)
+                            </p>
+                        </div>
+                        <div class="hidden sm:block w-16 flex-shrink-0"></div>
+                    </div>
+
+                    <!-- Student Info Box -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50/95 p-3.5 rounded-xl border border-slate-300 mb-4 text-xs sm:text-sm">
+                        <div><span class="text-slate-500">শিক্ষার্থীর নাম:</span> <strong class="text-slate-900">${student.name}</strong></div>
+                        <div><span class="text-slate-500">রোল নং:</span> <strong class="text-slate-900">${toBanglaDigits(student.roll)}</strong></div>
+                        <div><span class="text-slate-500">শ্রেণী ও শাখা:</span> <strong class="text-slate-900">${cls} ${sec}</strong></div>
+                        <div><span class="text-slate-500">ক্লাস টিচার:</span> <strong class="text-slate-900">জনাব আমিনুদ্দীন জামীল</strong></div>
+                        <div><span class="text-slate-500">মেধা স্থান:</span> <strong class="text-[#1d2088]">${student.merit}</strong></div>
+                        <div><span class="text-slate-500">লেটার গ্রেড ও জিপিএ:</span> <strong class="text-emerald-700">${student.grade} (${student.gpa})</strong></div>
+                    </div>
+
+                    <!-- Marks Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#1d2088] text-white">
+                                    <th class="py-2.5 px-3 border border-[#1d2088] w-12">ক্রমিক</th>
+                                    <th class="py-2.5 px-3 border border-[#1d2088] text-left">বিষয়ের নাম</th>
+                                    <th class="py-2.5 px-3 border border-[#1d2088] w-20">পূর্ণমান</th>
+                                    <th class="py-2.5 px-3 border border-[#1d2088] w-24">প্রাপ্ত নম্বর</th>
+                                    <th class="py-2.5 px-3 border border-[#1d2088] w-28">গ্রেড ও পয়েন্ট</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml}
+                                <tr class="bg-blue-50/95 font-bold text-slate-900">
+                                    <td colspan="2" class="py-2.5 px-3 border border-slate-300 text-right">সর্বমোট প্রাপ্ত নম্বর (৮০০ এর মধ্যে)</td>
+                                    <td class="py-2.5 px-3 border border-slate-300 text-center">৮০০</td>
+                                    <td class="py-2.5 px-3 border border-slate-300 text-center text-[#1d2088] text-sm sm:text-base">${toBanglaDigits(student.total)}</td>
+                                    <td class="py-2.5 px-3 border border-slate-300 text-center text-emerald-700">গড়: ${toBanglaDigits(student.avgPct)}%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Signature Footer on Individual Marksheet -->
+                    <div class="mt-10 pt-4 flex items-end justify-between gap-4 text-xs sm:text-sm text-slate-700">
+                        <div class="text-center">
+                            <div class="w-40 sm:w-48 border-t border-slate-500 pt-1.5 font-semibold">
+                                শ্রেণি শিক্ষকের স্বাক্ষর
+                            </div>
+                            <p class="text-[11px] text-slate-500">জনাব আমিনুদ্দীন জামীল</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-40 sm:w-48 border-t border-slate-500 pt-1.5 font-semibold">
+                                প্রধান শিক্ষকের স্বাক্ষর
+                            </div>
+                            <p class="text-[11px] text-slate-500">নূরানী তা'লীমুল কুরআন ইবতেদায়ী মাদরাসা</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            card.classList.remove("hidden");
+        }
+
+        function handleSearchSubmit(e) {
+            e.preventDefault();
+            const rawName = document.getElementById("studentName").value.trim();
+            const rawRoll = toEnglishDigits(document.getElementById("studentRoll").value.trim());
+            const cls = document.getElementById("studentClass").value;
+            const sec = document.getElementById("studentSection").value;
+
+            document.getElementById("marksheetCard").classList.add("hidden");
+
+            const rollNum = parseInt(rawRoll, 10);
+            if (!rawRoll || isNaN(rollNum) || String(rollNum) !== rawRoll) {
+                showAlert("error", "সঠিক রোল নম্বর দিন", "অনুগ্রহ করে ১ থেকে ৫৪-এর মধ্যে সঠিক রোল নম্বর লিখুন।");
+                return;
+            }
+
+            if (ABSENT_ROLLS.includes(rollNum)) {
+                showAlert(
+                    "absent",
+                    `রোল নং ${toBanglaDigits(rollNum)} — অনুপস্থিত`,
+                    "এই রোল নম্বরের শিক্ষার্থী বার্ষিক ২৬ পরীক্ষায় অংশগ্রহণ করেনি (অনুপস্থিত)।"
+                );
+                return;
+            }
+
+            const student = STUDENTS.find(s => s.roll === rollNum);
+            if (!student) {
+                showAlert("error", "ফলাফল পাওয়া যায়নি", `রোল নং ${toBanglaDigits(rollNum)} এর কোনো তথ্য পাওয়া যায়নি।`);
+                return;
+            }
+
+            if (rawName && !student.name.toLowerCase().includes(rawName.toLowerCase())) {
+                showAlert(
+                    "error",
+                    "নাম ও রোল মেলেনি",
+                    `রোল নং ${toBanglaDigits(rollNum)} এর শিক্ষার্থী হলো <strong>${student.name}</strong>। নাম খালি রেখে অথবা সঠিক নাম দিয়ে আবার চেষ্টা করুন।`
+                );
+                return;
+            }
+
+            renderMarksheet(student, cls, sec);
+        }
+
+        function selectStudentByRoll(rollNum) {
+            const student = STUDENTS.find(s => s.roll === rollNum);
+            if (!student) return;
+            document.getElementById("studentRoll").value = toBanglaDigits(student.roll);
+            document.getElementById("studentName").value = student.name;
+            renderMarksheet(
+                student,
+                document.getElementById("studentClass").value,
+                document.getElementById("studentSection").value
+            );
+            document.getElementById("marksheetCard").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function resetForm() {
+            document.getElementById("resultSearchForm").reset();
+            document.getElementById("marksheetCard").classList.add("hidden");
+            hideAlert();
+        }
+
+        function focusSearchForm() {
+            document.getElementById("studentRoll").focus();
+            document.getElementById("singleSearchArea").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function scrollToAllResults() {
+            document.getElementById("allResultsPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function switchAllTab(tab) {
+            currentAllTab = tab;
+            const meritBtn = document.getElementById("tabMerit");
+            const subjBtn = document.getElementById("tabSubjects");
+
+            if (tab === "merit") {
+                meritBtn.className = "flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#1e1b6e] text-white shadow-sm transition";
+                subjBtn.className = "flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+            } else {
+                subjBtn.className = "flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#1e1b6e] text-white shadow-sm transition";
+                meritBtn.className = "flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+            }
+            renderAllResultsTab();
+        }
+
+        function renderAllResultsTab() {
+            const query = toEnglishDigits(document.getElementById("allFilterInput").value.trim().toLowerCase());
+            const container = document.getElementById("allResultsBody");
+
+            if (currentAllTab === "merit") {
+                const sorted = [...STUDENTS].sort((a, b) => parseMeritOrder(a.merit) - parseMeritOrder(b.merit));
+                const filtered = sorted.filter(s =>
+                    !query ||
+                    s.name.toLowerCase().includes(query) ||
+                    String(s.roll).includes(query) ||
+                    toBanglaDigits(s.roll).includes(query) ||
+                    s.merit.toLowerCase().includes(query)
+                );
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `<p class="text-center text-sm text-slate-500 py-8">কোনো শিক্ষার্থী পাওয়া যায়নি।</p>`;
+                    return;
+                }
+
+                const rows = filtered.map(s => `
+                    <tr onclick="selectStudentByRoll(${s.roll})" class="cursor-pointer hover:bg-blue-50 transition">
+                        <td class="py-2 px-2 border border-slate-200 font-bold text-[#1e1b6e] whitespace-nowrap">${s.merit}</td>
+                        <td class="py-2 px-2 border border-slate-200 text-center whitespace-nowrap">${toBanglaDigits(s.roll)}</td>
+                        <td class="py-2 px-2 border border-slate-200 font-semibold text-slate-800">${s.name}</td>
+                        <td class="py-2 px-2 border border-slate-200 text-center font-bold whitespace-nowrap">${toBanglaDigits(s.total)}</td>
+                        <td class="py-2 px-2 border border-slate-200 text-center whitespace-nowrap">${toBanglaDigits(s.avgPct)}%</td>
+                        <td class="py-2 px-2 border border-slate-200 text-center font-bold text-emerald-700 whitespace-nowrap">${s.grade}</td>
+                    </tr>
+                `).join("");
+
+                container.innerHTML = `
+                    <p class="text-[11px] text-slate-500 mb-2 no-print">যেকোনো শিক্ষার্থীর সারিতে ক্লিক করলে তার মার্কশিট দেখা যাবে।</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-800">
+                                    <th class="py-2 px-2 border border-slate-300">মেধা</th>
+                                    <th class="py-2 px-2 border border-slate-300">রোল</th>
+                                    <th class="py-2 px-2 border border-slate-300 text-left">নাম</th>
+                                    <th class="py-2 px-2 border border-slate-300">মোট</th>
+                                    <th class="py-2 px-2 border border-slate-300">গড়</th>
+                                    <th class="py-2 px-2 border border-slate-300">গ্রেড</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>
+                `;
+            } else {
+                const rollsList = [];
+                for (let r = 1; r <= 54; r++) {
+                    const st = STUDENTS.find(item => item.roll === r);
+                    if (st) {
+                        rollsList.push({ type: "present", roll: r, student: st });
+                    } else if (ABSENT_ROLLS.includes(r)) {
+                        rollsList.push({ type: "absent", roll: r });
+                    }
+                }
+
+                const filteredRolls = rollsList.filter(item => {
+                    if (!query) return true;
+                    const rStr = String(item.roll);
+                    const rBn = toBanglaDigits(item.roll);
+                    if (item.type === "present") {
+                        return item.student.name.toLowerCase().includes(query) || rStr.includes(query) || rBn.includes(query);
+                    }
+                    return rStr.includes(query) || rBn.includes(query) || "অনুপস্থিত".includes(query);
+                });
+
+                const rows = filteredRolls.map(item => {
+                    if (item.type === "absent") {
+                        return `
+                            <tr class="bg-amber-50/80 text-amber-900">
+                                <td class="py-2 px-2 border border-slate-200 text-center font-semibold">${toBanglaDigits(item.roll)}</td>
+                                <td colspan="9" class="py-2 px-2 border border-slate-200 text-center font-medium">পরীক্ষায় অংশগ্রহণ করেনি / অনুপস্থিত</td>
+                            </tr>
+                        `;
+                    }
+                    const s = item.student;
+                    const subjCells = s.marks.map(m => `<td class="py-2 px-1.5 border border-slate-200 text-center">${toBanglaDigits(m)}</td>`).join("");
+                    return `
+                        <tr onclick="selectStudentByRoll(${s.roll})" class="cursor-pointer hover:bg-blue-50 transition">
+                            <td class="py-2 px-1.5 border border-slate-200 text-center font-semibold">${toBanglaDigits(s.roll)}</td>
+                            <td class="py-2 px-2 border border-slate-200 font-semibold text-slate-800 whitespace-nowrap">${s.name}</td>
+                            ${subjCells}
+                            <td class="py-2 px-1.5 border border-slate-200 text-center font-bold text-[#1e1b6e]">${toBanglaDigits(s.total)}</td>
+                        </tr>
+                    `;
+                }).join("");
+
+                container.innerHTML = `
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-[11px]">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-800">
+                                    <th class="py-2 px-1.5 border border-slate-300">রোল</th>
+                                    <th class="py-2 px-2 border border-slate-300 text-left">নাম</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">তাজ.</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">আরবী</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">মাস.</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">কালি.</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">হাদীস</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">বাংলা</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">গণিত</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">ইংরে.</th>
+                                    <th class="py-2 px-1.5 border border-slate-300">মোট</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        function printSingleMarksheet() {
+            const card = document.getElementById("marksheetCard");
+            if (card.classList.contains("hidden")) {
+                showAlert("error", "মার্কশিট নির্বাচন করুন", "প্রিন্ট করার আগে অনুগ্রহ করে একজন শিক্ষার্থীর ফলাফল বের করুন।");
+                return;
+            }
+            window.print();
+        }
+
+        function initPortal() {
+            const headerLogo = document.getElementById("headerLogoContainer");
+            if (headerLogo) {
+                headerLogo.innerHTML = getMadrasaLogoSVG("header");
+            }
+
+            const datalist = document.getElementById("nameList");
+            STUDENTS.forEach(s => {
+                const opt = document.createElement("option");
+                opt.value = s.name;
+                datalist.appendChild(opt);
+            });
+
+            document.getElementById("resultSearchForm").addEventListener("submit", handleSearchSubmit);
+            renderAllResultsTab();
+
+            // Display top merit student marksheet by default for immediate view
+            const firstMerit = [...STUDENTS].sort((a, b) => parseMeritOrder(a.merit) - parseMeritOrder(b.merit))[0];
+            if (firstMerit) {
+                document.getElementById("studentRoll").value = toBanglaDigits(firstMerit.roll);
+                document.getElementById("studentName").value = firstMerit.name;
+                renderMarksheet(firstMerit, "১ম", "(খ)");
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", initPortal);
+    </script>
+</body>
+</html>
